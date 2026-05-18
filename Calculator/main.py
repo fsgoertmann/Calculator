@@ -1,12 +1,18 @@
 def add(total):
     a, b = get_values(total)
     return a + b
+
+
 def subtract(total):
     a, b = get_values(total)
     return a - b
+
+
 def multiply(total):
     a, b = get_values(total)
     return a * b
+
+
 def divide(total):
     a, b = get_values(total)
     try:
@@ -15,6 +21,7 @@ def divide(total):
         print("Cannot divide by zero")
         return a
 
+
 def get_values(total):
     if total is None:
         value1 = float(input("Choose a first value: "))
@@ -22,6 +29,7 @@ def get_values(total):
         value1 = total
     value2 = float(input("Choose a second value: "))
     return value1, value2
+
 
 def show_menu():
     print("\n=== Calculator ===")
@@ -32,13 +40,18 @@ def show_menu():
     print("5 - Clear")
     print("0 - Exit")
 
+
 def main():
     calc = -1
     total = None
     while calc != 0:
         show_menu()
 
-        calc = int(input("Choose an operation: "))
+        try:
+            calc = int(input("Choose an operation: "))
+        except ValueError:
+            print("Invalid input")
+            continue
 
         match calc:
             case 1:
@@ -59,6 +72,7 @@ def main():
 
         if total is not None and calc != 0:
             print(f"Total: {total}")
+
 
 if __name__ == '__main__':
     main()
