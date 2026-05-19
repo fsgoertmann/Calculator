@@ -1,25 +1,4 @@
-def add(total):
-    a, b = get_values(total)
-    return a + b
-
-
-def subtract(total):
-    a, b = get_values(total)
-    return a - b
-
-
-def multiply(total):
-    a, b = get_values(total)
-    return a * b
-
-
-def divide(total):
-    a, b = get_values(total)
-    try:
-        return a / b
-    except ZeroDivisionError:
-        print("Cannot divide by zero")
-        return a
+from Operations.Operators import Operators
 
 
 def get_values(total):
@@ -42,6 +21,7 @@ def show_menu():
 
 
 def main():
+    a, b = None, None
     calc = -1
     total = None
     while calc != 0:
@@ -53,15 +33,17 @@ def main():
             print("Invalid input")
             continue
 
+        if 0 < calc < 5:
+            a, b = get_values(total)
         match calc:
             case 1:
-                total = add(total)
+                total = Operators.add(a, b)
             case 2 :
-                total = subtract(total)
+                total = Operators.subtract(a, b)
             case 3:
-                total = multiply(total)
+                total = Operators.multiply(a, b)
             case 4:
-                total = divide(total)
+                total = Operators.divide(a, b)
             case 5:
                 total = None
                 print("Calculator cleared.")
@@ -72,6 +54,7 @@ def main():
 
         if total is not None and calc != 0:
             print(f"Total: {total}")
+
 
 
 if __name__ == '__main__':
